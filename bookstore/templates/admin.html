@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Yeni Kitap Ekle</h2>
+<form method="POST">
+    <label>Kitap Adı:</label><br>
+    <input type="text" name="title"><br>
+    <label>Yazar:</label><br>
+    <input type="text" name="author"><br>
+    <label>Fiyat:</label><br>
+    <input type="text" name="price"><br>
+    <label>Açıklama:</label><br>
+    <textarea name="description"></textarea><br>
+    <label>Kapak Görseli URL:</label><br>
+    <input type="text" name="image"><br><br>
+    <button type="submit">Ekle</button>
+</form>
+{% endblock %}

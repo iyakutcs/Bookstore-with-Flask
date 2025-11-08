@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Sepetiniz</h2>
+
+{% if cart_items %}
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Kitap</th>
+        <th>Yazar</th>
+        <th>Fiyat</th>
+    </tr>
+    {% for book in cart_items %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.price }} ₺</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Toplam: {{ total }} ₺</h3>
+
+<a href="{{ url_for('checkout') }}" class="btn">Satın Al</a>
+{% else %}
+<p>Sepetiniz boş.</p>
+{% endif %}
+{% endblock %}
